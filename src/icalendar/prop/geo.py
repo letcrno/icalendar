@@ -32,7 +32,8 @@ class vGeo:
     This property can be specified in VEVENT or VTODO calendar components.
 
     Raises:
-        ValueError: if geo is not a tuple of (latitude, longitude).
+        ValueError: If ``geo`` is a string or if latitude and longitude
+            cannot be extracted and converted to floats.
 
     Examples:
 
@@ -77,6 +78,10 @@ class vGeo:
         /,
         params: dict[str, Any] | None = None,
     ) -> None:
+        if isinstance(geo, str):
+            raise ValueError(  # noqa: TRY004
+                "Input must be (float, float) for latitude and longitude"
+            )
         try:
             latitude, longitude = (geo[0], geo[1])
             latitude = float(latitude)

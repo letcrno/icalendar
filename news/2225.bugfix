@@ -1,0 +1,1 @@
+:class:`~icalendar.prop.geo.vGeo` now raises a ``ValueError`` when given a string, and :class:`~icalendar.prop.recur.recur.vRecur` raises a ``ValueError`` when a non-empty string has no ``FREQ``. :user:`letcrno`

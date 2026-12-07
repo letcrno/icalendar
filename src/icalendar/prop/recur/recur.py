@@ -52,6 +52,10 @@ class vRecur(CaselessDict):
     iCalendar ``BYDAY`` rule part. It is normalized to ``BYDAY`` when a
     recurrence is parsed or serialized.
 
+    When initializing a recurrence from a non-empty string, the
+    ``FREQ`` rule part must be present. Otherwise, a ``ValueError``
+    is raised.
+
     Property Name:
         RRULE
 
@@ -200,7 +204,10 @@ class vRecur(CaselessDict):
     ) -> None:
         if args and isinstance(args[0], str):
             # we have a string as an argument.
-            args = (self.from_ical(args[0]),) + args[1:]
+            recur = self.from_ical(args[0])
+            if args[0] and "FREQ" not in recur:
+                raise ValueError(f"Error in recurrence rule: {args[0]}")
+            args = (recur,) + args[1:]
         for k, v in kwargs.items():
             if not isinstance(v, SEQUENCE_TYPES):
                 kwargs[k] = [v]

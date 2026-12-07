@@ -194,6 +194,12 @@ class TestProp(unittest.TestCase):
 
         # and some errors
         self.assertRaises(ValueError, vRecur.from_ical, "BYDAY=12")
+        self.assertRaises(ValueError, vRecur, "DAILY")
+        self.assertRaises(ValueError, vRecur, "nonsense")
+        self.assertRaises(ValueError, vRecur, "COUNT=10")
+
+        assert vRecur("FREQ=DAILY").to_ical() == b"FREQ=DAILY"
+        assert vRecur("FREQ=DAILY;").to_ical() == b"FREQ=DAILY"
 
         # when key is not RFC-compliant, parse it as vText
         r = vRecur.from_ical("FREQ=MONTHLY;BYOTHER=TEXT;BYEASTER=-3")
@@ -275,6 +281,8 @@ class TestProp(unittest.TestCase):
         assert hash(vGeo(g)) == hash(g)
 
         self.assertRaises(ValueError, vGeo, "g")
+        self.assertRaises(ValueError, vGeo, "37.386013;-122.082932")
+        self.assertRaises(ValueError, vGeo, "37")
         self.assertRaises(ValueError, vGeo.from_ical, "1s3;1s3")
         self.assertRaises(ValueError, vGeo.from_ical, "nan;0.0")
         self.assertRaises(ValueError, vGeo.from_ical, "0.0;inf")
